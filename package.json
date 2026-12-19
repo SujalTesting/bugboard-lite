@@ -5,10 +5,14 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
-    "dev": "tsc --noEmit"
+    "dev": "tsc --noEmit",
+    "test:api": "node --test tests/api.test.mjs",
+    "test:e2e": "npx playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.0.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.0"
   }
 }

@@ -2,10 +2,20 @@ import http from "node:http";
 
 const port = Number(process.env.PORT) || 3000;
 
+const tasks = [
+  { id: "1", title: "Write the first bug report", status: "open" },
+];
+
 const server = http.createServer((req, res) => {
   if (req.url === "/health" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ status: "ok", service: "bugboard-lite" }));
+    return;
+  }
+
+  if (req.url === "/tasks" && req.method === "GET") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(tasks));
     return;
   }
 
