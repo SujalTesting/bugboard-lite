@@ -40,10 +40,10 @@ The job checks out `https://github.com/SujalTesting/bugboard-lite.git`, branch `
 Build step (Execute Windows batch command):
 
 ```bat
-npm ci
-npm run build
-npm run test:api
-npx playwright test
+call npm ci
+call npm run build
+call npm run test:api
+call npx playwright test
 ```
 
 `cmd.exe` is intentional. PowerShell 5 rejects `&&`.
