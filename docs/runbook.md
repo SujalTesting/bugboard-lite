@@ -7,8 +7,15 @@ Requirements: Node.js 22 or newer.
 1. From `D:\Projects\bugboard-lite`, install dependencies with `npm ci`.
 2. Typecheck: `npm run dev`
 3. Build: `npm run build`
-4. Run: `npm start`
-5. Verify: `GET http://127.0.0.1:3000/health` returns `{"status":"ok","service":"bugboard-lite"}`.
+4. Run: `npm start`. Leave that terminal open.
+5. In a second terminal, verify health. Use `curl.exe` so PowerShell does not treat `curl` as `Invoke-WebRequest`:
+
+```bat
+curl.exe -i http://127.0.0.1:3000/health
+```
+
+Expect `HTTP/1.1 200 OK` and a body of `{"status":"ok","service":"bugboard-lite"}`.
+
 6. `GET /` returns `BugBoard Lite is running. Try GET /health`.
 7. `GET /tasks` returns a JSON array.
 8. Stop the server with `Ctrl+C`.
